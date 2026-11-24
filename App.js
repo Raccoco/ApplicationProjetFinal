@@ -1,6 +1,6 @@
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
-import { StyleSheet, Text, View, Image } from 'react-native';
+import { StyleSheet, Text, View, Image, TouchableOpacity } from 'react-native';
 
 function Tache({titre, description, couleur, estFinie}){
   const [finie, setFinie] = useState(estFinie)
@@ -22,9 +22,11 @@ export default function App() {
   return (
     <View style={darkMode ? [styles.container, styles.mainDark] : styles.container }>
       <View style={darkMode ? [styles.top, styles.topDark] : styles.top}>
-        <Image style={styles.titreCote}
-          source={require('./assets/favicon.png')}
-        />
+        <TouchableOpacity onPress={() => setDarkMode(!darkMode)} >
+          <Image style={styles.titreCote}
+            source={require('./assets/favicon.png')}
+          />
+        </TouchableOpacity>
         <Text style={darkMode ? [styles.titreApp, styles.titreAppDark] : styles.titreApp}>RemindHer</Text>
         <View style={styles.titreCote}/>
       </View>
