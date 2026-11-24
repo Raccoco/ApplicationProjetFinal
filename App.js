@@ -17,15 +17,15 @@ function Tache({titre, description, couleur, estFinie}){
 
 export default function App() {
 
-  const [darkMode, setDarkMode] = useState(false)
+  const [darkMode, setDarkMode] = useState(true)
 
   return (
-    <View style={styles.container}>
-      <View style={styles.top}>
+    <View style={darkMode ? [styles.container, styles.mainDark] : styles.container }>
+      <View style={darkMode ? [styles.top, styles.topDark] : styles.top}>
         <Image style={styles.titreCote}
           source={require('./assets/favicon.png')}
         />
-        <Text style={styles.titreApp}>RemindHer</Text>
+        <Text style={darkMode ? [styles.titreApp, styles.titreAppDark] : styles.titreApp}>RemindHer</Text>
         <View style={styles.titreCote}/>
       </View>
       
@@ -42,8 +42,14 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#f0f0f0',
+    color: 'black',
     alignItems: 'center',
     justifyContent: 'flex-start',
+  },
+
+  mainDark: {
+    backgroundColor: '#101010',
+    color: 'white',
   },
 
   top: {
@@ -54,16 +60,23 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-end',
     justifyContent: 'space-between',
-
     shadowColor: "#000",
     shadowOpacity: 0.3,
-    shadowRadius: 5.00,
+    shadowRadius: 5,
+  },
 
-elevation: 24,
+  topDark: {
+    backgroundColor: 'black',
+    shadowColor: "#ffffff",
   },
 
   titreApp: {
     fontSize: 30,
+    color: 'black',
+  },
+
+  titreAppDark: {
+    color: 'white',
   },
 
   titreCote: {
