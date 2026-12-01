@@ -1,6 +1,6 @@
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
-import { StyleSheet, Text, View, Image, TouchableOpacity } from 'react-native';
+import { StyleSheet, Text, View, Image, Button, Modal, TouchableOpacity, TouchableHighlight } from 'react-native';
 
 function Tache({titre, description, couleur, estFinie}){
   const [finie, setFinie] = useState(estFinie)
@@ -19,7 +19,7 @@ export default function App() {
 
   const [darkMode, setDarkMode] = useState(true)
 
-  const [formOuvert, setFormOuvert] = useState(true)
+  const [formOuvert, setFormOuvert] = useState(false)
 
   return (
     <View style={darkMode ? [styles.container, styles.mainDark] : styles.container }>
@@ -33,12 +33,17 @@ export default function App() {
         <View style={styles.titreCote}/>
       </View>
       
-      <TouchableHighlight
-        onPress={() => deleteArticle(index)}
-      >
-        Ajouter une tâche
-      </TouchableHighlight>
+      <View style={styles.body}>
+        <TouchableHighlight
+          style={darkMode ? [styles.touchHigBtn, styles.touchHigBtnDark] : styles.touchHigBtn}
+          underlayColor={darkMode ? 'white' : 'grey'}
+          onPress={() => setFormOuvert(true)} >
+          <Text style={darkMode ? {color:'white'} : {color:'black'}}>Ajouter une tâche</Text>
+        </TouchableHighlight>
 
+        <View><Text>Tags déroulants Ici</Text></View>
+        <Text>Tâches Ici</Text>
+      </View>
 
       <Modal visible = {formOuvert} animationType={"slide"}>
         <View style = {styles.addModale}>
@@ -54,6 +59,9 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
+
+  /* le tout */
+
   container: {
     flex: 1,
     backgroundColor: '#f0f0f0',
@@ -66,6 +74,9 @@ const styles = StyleSheet.create({
     backgroundColor: '#101010',
     color: 'white',
   },
+
+
+  /* le haut */
 
   top: {
     width: '100%',
@@ -98,7 +109,38 @@ const styles = StyleSheet.create({
     height: 35,
     width: 35,
   },
-  
+
+
+  /* le body */
+
+  body: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'flex-start',
+    gap: 20,
+    marginTop: 18,
+  },
+
+  touchHigBtn: {
+    color: 'black',
+    backgroundColor: 'white',
+    minWidth: '95%',
+    padding: 15,
+    alignItems: 'center',
+    borderRadius: 10,
+    shadowColor: "#000",
+    shadowOpacity: 0.2,
+    shadowRadius: 5,
+  },
+
+  touchHigBtnDark: {
+    color: 'white',
+    backgroundColor: 'black',
+  },
+
+
+  /* la modale */
+
   addModale: {
     flex : 1,
     justifyContent: 'center',
