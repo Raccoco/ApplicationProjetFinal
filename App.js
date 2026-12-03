@@ -48,9 +48,39 @@ export default function App() {
 
       <Modal visible = {formOuvert} animationType={"slide"}>
         <View style = {darkMode? [styles.addModale, styles.addModaleDark] : styles.addModale}>
-          <Text style = {{fontSize: 22, fontWeight:'bold'}}>Ajouter une tâche</Text>
-          <Text>Info de la modale</Text>
-          <Button title='Annuler' onPress={()=>setFormOuvert(false)}/>
+          <Text style = {{fontSize: 22, fontWeight:'bold'}}>Nouvelle tâche</Text>
+          <View style={styles.inputContainer}>
+            <TextInput
+              style={styles.saisie}
+              placeholder="Saisir un titre"
+              onChangeText={(valeur) => setTitre(valeur)}
+              value={titre}
+            />
+            <TextInput
+              style={styles.saisie}
+              placeholder="Saisir une description"
+              onChangeText={(valeur) => setDescription(valeur)}
+              value={desc}
+            />
+          </View>
+          <View style={styles.buttonContainer}>
+              <Button title='Annuler' onPress={()=>setFormOuvert(false)}/>
+              <Button
+                title="Ajouter"
+                onPress={() => {
+                if (title.trim() !== "") {
+                  submitArticle();
+                } else {
+                  alert("Veuillez saisir un titre !");
+                }
+                if (desc.trim() !== "") {
+                  submitArticle();
+                } else {
+                  alert("Veuillez saisir une description !");
+                }
+                }}
+              />
+            </View>
         </View>
       </Modal>
 
