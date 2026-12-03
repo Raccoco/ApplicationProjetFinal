@@ -1,6 +1,7 @@
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
 import { StyleSheet, Text, View, Image, Button, Modal, TouchableOpacity, TouchableHighlight } from 'react-native';
+import products from './data/color.json'; //https://jsonlint.com/datasets/colors
 
 function Tache({titre, description, couleur, estFinie}){
   const [finie, setFinie] = useState(estFinie)
@@ -38,7 +39,7 @@ export default function App() {
           style={darkMode ? [styles.touchHigBtn, styles.touchHigBtnDark] : styles.touchHigBtn}
           underlayColor={darkMode ? 'white' : 'grey'}
           onPress={() => setFormOuvert(true)} >
-          <Text style={darkMode ? {color:'white'} : {color:'black'}}>Ajouter une tâche</Text>
+          <Text style={[darkMode ? {color:'white'} : {color:'black'}, {fontSize: 18}]}>Ajouter une tâche</Text>
         </TouchableHighlight>
 
         <View><Text>Tags déroulants Ici</Text></View>
@@ -46,8 +47,8 @@ export default function App() {
       </View>
 
       <Modal visible = {formOuvert} animationType={"slide"}>
-        <View style = {styles.addModale}>
-          <Text style = {{fontSize: 22, fontWeight:'bold'}}>Titre de la modale</Text>
+        <View style = {darkMode? [styles.addModale, styles.addModaleDark] : styles.addModale}>
+          <Text style = {{fontSize: 22, fontWeight:'bold'}}>Ajouter une tâche</Text>
           <Text>Info de la modale</Text>
           <Button title='Annuler' onPress={()=>setFormOuvert(false)}/>
         </View>
@@ -122,20 +123,21 @@ const styles = StyleSheet.create({
   },
 
   touchHigBtn: {
-    color: 'black',
     backgroundColor: 'white',
     minWidth: '95%',
     padding: 15,
     alignItems: 'center',
     borderRadius: 10,
     shadowColor: "#000",
-    shadowOpacity: 0.2,
+    shadowOpacity: 0.1,
     shadowRadius: 5,
+    shadowOffset: {
+      height: 3,
+    },
   },
 
   touchHigBtnDark: {
-    color: 'white',
-    backgroundColor: 'black',
+    backgroundColor: '#282828',
   },
 
 
@@ -146,13 +148,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     gap : 10,
-    borderRadius : 10,
-    borderWidth : 1,
     backgroundColor : '#f0f0f0',
   },
 
   addModaleDark: {
-    
+    backgroundColor : '#101010',
   },
 
 });
