@@ -1,7 +1,7 @@
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
-import { StyleSheet, Text, View, Image, Button, Modal, TouchableOpacity, TouchableHighlight } from 'react-native';
-import products from './data/color.json'; //https://jsonlint.com/datasets/colors
+import { StyleSheet, Text, View, Image, Button, Modal, TouchableOpacity, TouchableHighlight, TextInput, Pressable, FlatList, ScrollView } from 'react-native';
+import colors from './data/color.json'; //https://jsonlint.com/datasets/colors
 
 function Tache({titre, description, couleur, estFinie}){
   const [finie, setFinie] = useState(estFinie)
@@ -21,17 +21,21 @@ export default function App() {
   const [darkMode, setDarkMode] = useState(true)
 
   const [formOuvert, setFormOuvert] = useState(false)
+  const [title, setTitle] = useState('')
+  const [desc, setDescription] = useState('')
+  const [color, setColor] = useState('#0000FF')
+
 
   return (
     <View style={darkMode ? [styles.container, styles.mainDark] : styles.container }>
       <View style={darkMode ? [styles.top, styles.topDark] : styles.top}>
         <TouchableOpacity onPress={() => setDarkMode(!darkMode)} >
-          <Image style={styles.titreCote}
+          <Image style={styles.iconeCarre}
             source={require('./assets/favicon.png')}
           />
         </TouchableOpacity>
         <Text style={darkMode ? [styles.titreApp, styles.titreAppDark] : styles.titreApp}>RemindHer</Text>
-        <View style={styles.titreCote}/>
+        <View style={styles.iconeCarre}/>
       </View>
       
       <View style={styles.body}>
@@ -51,33 +55,52 @@ export default function App() {
           <Text style = {{fontSize: 22, fontWeight:'bold'}}>Nouvelle tâche</Text>
           <View style={styles.inputContainer}>
             <TextInput
-              style={styles.saisie}
+              style={darkMode? [styles.saisie, styles.saisieDark] : styles.saisie}
               placeholder="Saisir un titre"
-              onChangeText={(valeur) => setTitre(valeur)}
-              value={titre}
+              onChangeText={(valeur) => setTitle(valeur)}
+              value={title}
             />
             <TextInput
-              style={styles.saisie}
+              style={darkMode? [styles.saisie, styles.saisieDark] : styles.saisie}
               placeholder="Saisir une description"
               onChangeText={(valeur) => setDescription(valeur)}
               value={desc}
             />
+            <ScrollView style={styles.colorsContainer} horizontal={true}>
+              {colors.colors.map((color) => {
+              return (
+              <View key={color.name} style={[styles.iconeCarre, {backgroundColor: color.hex}]}>
+              </View>
+              );
+              })}
+            </ScrollView>
+
+            {/*
+            <FlatList
+              data={colors}
+              keyExtractor={(item)=> item.id}
+              renderItem={({item}) => (
+                  <View style={[styles.iconeCarre, {backgroundColor:'hex'}]}></View>
+                  )}
+            />
+            <Pressable style={({ pressed }) => [{ borderColor: pressed ? "white" : "" }]}>
+            </Pressable>*/}
+
           </View>
           <View style={styles.buttonContainer}>
-              <Button title='Annuler' onPress={()=>setFormOuvert(false)}/>
+              <Button 
+              style={darkMode? [styles.btnAnnuler, styles.btnAnnulerDark] : styles.btnAnnuler}
+              title='Annuler' onPress={()=>setFormOuvert(false)}/>
               <Button
+                style={darkMode? [styles.btnValider, styles.btnValiderDark] : styles.btnValider}
                 title="Ajouter"
                 onPress={() => {
-                if (title.trim() !== "") {
+                if (title.trim() !== "" && desc.trim() !== "") {
                   submitArticle();
+                  setFormOuvert(false)
                 } else {
-                  alert("Veuillez saisir un titre !");
-                }
-                if (desc.trim() !== "") {
-                  submitArticle();
-                } else {
-                  alert("Veuillez saisir une description !");
-                }
+                  alert("Champ vide !");
+                }                
                 }}
               />
             </View>
@@ -136,7 +159,7 @@ const styles = StyleSheet.create({
     color: 'white',
   },
 
-  titreCote: {
+  iconeCarre: {
     height: 35,
     width: 35,
   },
@@ -179,10 +202,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap : 10,
     backgroundColor : '#f0f0f0',
+    padding: 50,
   },
 
   addModaleDark: {
     backgroundColor : '#101010',
+  },
+
+  inputContainer: {
+    flex: 1,
   },
 
 });
