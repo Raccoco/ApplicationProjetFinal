@@ -1,6 +1,7 @@
 {
   "colors": [
     {
+      "id": 1,
       "name": "Red",
       "hex": "#FF0000",
       "rgb": {
@@ -11,6 +12,7 @@
       "category": "primary"
     },
     {
+      "id": 2,
       "name": "Orange",
       "hex": "#FFA500",
       "rgb": {
@@ -21,6 +23,7 @@
       "category": "warm"
     },
     {
+      "id": 3,
       "name": "Yellow",
       "hex": "#FFFF00",
       "rgb": {
@@ -31,6 +34,7 @@
       "category": "secondary"
     },
     {
+      "id": 4,
       "name": "Green",
       "hex": "#00FF00",
       "rgb": {
@@ -41,6 +45,7 @@
       "category": "primary"
     },
     {
+      "id": 5,
       "name": "Cyan",
       "hex": "#00FFFF",
       "rgb": {
@@ -51,6 +56,7 @@
       "category": "secondary"
     },
     {
+      "id": 6,
       "name": "Blue",
       "hex": "#0000FF",
       "rgb": {
@@ -61,6 +67,7 @@
       "category": "primary"
     },
     {
+      "id": 7,
       "name": "Magenta",
       "hex": "#FF00FF",
       "rgb": {
@@ -71,6 +78,7 @@
       "category": "secondary"
     },
     {
+      "id": 8,
       "name": "Purple",
       "hex": "#A200FF",
       "rgb": {

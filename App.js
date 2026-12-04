@@ -42,7 +42,7 @@ export default function App() {
       <View style={styles.body}>
         <TouchableHighlight
           style={darkMode ? [styles.touchHigBtn, styles.touchHigBtnDark] : styles.touchHigBtn}
-          underlayColor={darkMode ? 'white' : 'grey'}
+          underlayColor='grey'
           onPress={() => setFormOuvert(true)} >
           <Text style={[darkMode ? {color:'white'} : {color:'black'}, {fontSize: 18}]}>Ajouter une tâche</Text>
         </TouchableHighlight>
@@ -51,55 +51,63 @@ export default function App() {
         <Text>Tâches Ici</Text>
       </View>
 
+      <View style={{backgroundColor: 'white', width: '95%', padding: 10, shadowColor: 'black'}}>
+        <View style={[styles.tacheTop, {flexDirection: 'row', gap: 30}]}>
+          <Text>Titre</Text>
+          <View style={[styles.iconeCarre, {backgroundColor: 'black'}]}></View>
+        </View>
+        
+      </View>
+
+
+
+
+
       <Modal visible = {formOuvert} animationType={"slide"}>
         <View style = {darkMode? [styles.addModale, styles.addModaleDark] : styles.addModale}>
-          <Text style = {{fontSize: 22, fontWeight:'bold'}}>Nouvelle tâche</Text>
+          <Text style = {[[darkMode ? {color:'#f0f0f0'} : {color:'#101010'}], {fontSize: 22, fontWeight:'bold', marginBottom: 20}]}>Nouvelle tâche</Text>
           <View style={styles.inputContainer}>
             <TextInput
               style={darkMode? [styles.saisie, styles.saisieDark] : styles.saisie}
               placeholder="Saisir un titre"
+              placeholderTextColor={darkMode? '#b0b0b0' : '#575757'}
               onChangeText={(valeur) => setTitle(valeur)}
               value={title}
             />
             <TextInput
-              style={darkMode? [styles.saisie, styles.saisieDark] : styles.saisie}
-              placeholder="Saisir une description"
+              style={[[darkMode? [styles.saisie, styles.saisieDark] : styles.saisie], { height: 100 }]}
+              placeholder="Saisir une description (facultatif)"
+              placeholderTextColor={darkMode? '#b0b0b0' : '#575757'}
               onChangeText={(valeur) => setDescription(valeur)}
               value={desc}
             />
             <View style={styles.colorsContainer}>
-              {colors.colors.map((color) => {
-              return (
-              //<Pressable key={color.name} style={({pressed}) => {pressed ? setPressedColor(color.hex) : ''}}>
-                <View style={[styles.iconeCarre, {backgroundColor: color.hex, borderRadius: 8, flex: 1, alignItems: 'center', justifyContent: 'center'}]}>
-                  <Text style={{color: 'white', fontSize: 20}}>{pressedColor == color.hex ? 'X' : ''}</Text>
+              {colors.colors.map((color) => (
+                <View key={color.id} style={[styles.colorIcone, {backgroundColor: color.hex}]}>
+                  <Pressable onPress={() => setPressedColor(color.hex)}>
+                  <Text style={[[darkMode ? {color:'#000000'} : {color:'#ffffff'}], {fontSize: 39, fontWeight: 'bold'}]}>{pressedColor == color.hex ? '⛌' : ' '}</Text>
+                  </Pressable>
                 </View>
-             // </Pressable>
-              );
-              })}
+              ))}
             </View>
-
-            {/*
-            ({ pressed }) => [{ borderColor: pressed ? "black" : "" }]
-            */}
-
           </View>
           <View style={styles.buttonContainer}>
-              <Button 
-              style={darkMode? [styles.btnAnnuler, styles.btnAnnulerDark] : styles.btnAnnuler}
-              title='Annuler' onPress={()=>setFormOuvert(false)}/>
-              <Button
+              <TouchableOpacity 
+              style={darkMode? [styles.btnAnnuler, styles.btnAnnulerDark] : styles.btnAnnuler} onPress={()=>setFormOuvert(false)}>
+                <Text>Annuler</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
                 style={darkMode? [styles.btnValider, styles.btnValiderDark] : styles.btnValider}
-                title="Ajouter"
                 onPress={() => {
-                if (title.trim() !== "" && desc.trim() !== "") {
+                if (title.trim() !== "") {
                   submitArticle();
                   setFormOuvert(false)
                 } else {
-                  alert("Champ vide !");
+                  alert("Le champ du titre vide !");
                 }                
-                }}
-              />
+                }}>
+                  <Text>Ajouter</Text>
+                </TouchableOpacity>
             </View>
         </View>
       </Modal>
@@ -199,7 +207,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap : 10,
     backgroundColor : '#f0f0f0',
-    padding: 50,
+    padding: 30,
   },
 
   addModaleDark: {
@@ -211,4 +219,54 @@ const styles = StyleSheet.create({
     gap: 5,
   },
 
+  inputContainer: {
+    gap: 20,
+  },
+
+  saisie: {
+    backgroundColor: '#ffffff',
+    color: '#101010',
+    padding: 18,
+    borderRadius: 10,
+    width: 310
+  },
+
+  saisieDark: {
+    backgroundColor: '#282828',
+    color: '#f0f0f0',
+  },
+
+  colorIcone: {
+    borderRadius: 8,
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+
+    height: 35,
+    width: 35,
+  },
+
+  buttonContainer: {
+    marginTop: 20,
+    flexDirection: 'row',
+    gap: 5,
+  },
+
+  btnAnnuler: {
+    backgroundColor: '#cb4a4a',
+    height: 40,
+    paddingVertical: 10,
+    paddingHorizontal: 50,
+    borderRadius: 10,
+  },
+
+  btnValider: {
+    backgroundColor: '#4a59cb',
+    height: 40,
+    paddingVertical: 10,
+    paddingHorizontal: 50,
+    borderRadius: 10,
+  },
+
+  /* taches */
 });
