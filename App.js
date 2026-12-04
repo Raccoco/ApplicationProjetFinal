@@ -1,6 +1,6 @@
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
-import { StyleSheet, Text, View, Image, Button, Modal, TouchableOpacity, TouchableHighlight, TextInput, Pressable, FlatList, ScrollView } from 'react-native';
+import { StyleSheet, Text, View, Image, Button, Modal, TouchableOpacity, TouchableHighlight, TextInput, Pressable } from 'react-native';
 import colors from './data/color.json'; //https://jsonlint.com/datasets/colors
 
 function Tache({titre, description, couleur, estFinie}){
@@ -23,7 +23,8 @@ export default function App() {
   const [formOuvert, setFormOuvert] = useState(false)
   const [title, setTitle] = useState('')
   const [desc, setDescription] = useState('')
-  const [color, setColor] = useState('#0000FF')
+  const [pressedColor, setPressedColor] = useState('#0000FF')
+
 
 
   return (
@@ -66,25 +67,21 @@ export default function App() {
               onChangeText={(valeur) => setDescription(valeur)}
               value={desc}
             />
-            <ScrollView style={styles.colorsContainer} horizontal={true}>
+            <View style={styles.colorsContainer}>
               {colors.colors.map((color) => {
               return (
-              <View key={color.name} style={[styles.iconeCarre, {backgroundColor: color.hex}]}>
-              </View>
+              //<Pressable key={color.name} style={({pressed}) => {pressed ? setPressedColor(color.hex) : ''}}>
+                <View style={[styles.iconeCarre, {backgroundColor: color.hex, borderRadius: 8, flex: 1, alignItems: 'center', justifyContent: 'center'}]}>
+                  <Text style={{color: 'white', fontSize: 20}}>{pressedColor == color.hex ? 'X' : ''}</Text>
+                </View>
+             // </Pressable>
               );
               })}
-            </ScrollView>
+            </View>
 
             {/*
-            <FlatList
-              data={colors}
-              keyExtractor={(item)=> item.id}
-              renderItem={({item}) => (
-                  <View style={[styles.iconeCarre, {backgroundColor:'hex'}]}></View>
-                  )}
-            />
-            <Pressable style={({ pressed }) => [{ borderColor: pressed ? "white" : "" }]}>
-            </Pressable>*/}
+            ({ pressed }) => [{ borderColor: pressed ? "black" : "" }]
+            */}
 
           </View>
           <View style={styles.buttonContainer}>
@@ -209,8 +206,9 @@ const styles = StyleSheet.create({
     backgroundColor : '#101010',
   },
 
-  inputContainer: {
-    flex: 1,
+  colorsContainer: {
+    flexDirection: 'row',
+    gap: 5,
   },
 
 });
