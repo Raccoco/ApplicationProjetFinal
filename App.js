@@ -23,6 +23,7 @@ export default function App() {
   const [title, setTitle] = useState('')
   const [desc, setDescription] = useState('')
   const [pressedColor, setPressedColor] = useState('#0000FF')
+  const [filter, setFilter] = useState('All')
 
 
 
@@ -46,7 +47,22 @@ export default function App() {
           <Text style={[darkMode ? {color:'white'} : {color:'black'}, {fontSize: 18}]}>Ajouter une tâche</Text>
         </TouchableHighlight>
 
-        <View><Text>Tags déroulants Ici</Text></View>
+/*
+        <View style={styles.colorsContainer}>
+          {colors.colors.map((filtre) => (
+            <View key={filtre.id} style={[styles.iconeCarre, {backgroundColor: filtre.hex}]}>
+              <Pressable onPress={() => setFilter(filtre.name)}>
+                <Text style={[[darkMode ? {color:'#000000'} : {color:'#ffffff'}], {fontSize: 39, fontWeight: 'bold', left: 4}]}>{filter == filtre.name ? '⛌' : ' '}</Text>
+              </Pressable>
+            </View>
+            ))}
+          <View style={[styles.iconeCarre, {backgroundColor: 'grey'}]}>
+              <Pressable onPress={() => setFilter('All')}>
+                <Text style={[[darkMode ? {color:'#000000'} : {color:'#ffffff'}], {fontSize: 39, fontWeight: 'bold', left: 4}]}>{filter == 'All' ? '⛌' : ' '}</Text>
+              </Pressable>
+          </View>  
+        </View>
+*/
 
         <View style={darkMode? [styles.tacheBoxDark, styles.tacheBox] : styles.tacheBox}>
           <View style={styles.tacheTop}>
