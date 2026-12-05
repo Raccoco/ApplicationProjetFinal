@@ -18,8 +18,7 @@ function Tache({titre, description, couleur, estFinie}){
 
 export default function App() {
 
-  const [darkMode, setDarkMode] = useState(true)
-
+  const [darkMode, setDarkMode] = useState(false)
   const [formOuvert, setFormOuvert] = useState(false)
   const [title, setTitle] = useState('')
   const [desc, setDescription] = useState('')
@@ -48,20 +47,20 @@ export default function App() {
         </TouchableHighlight>
 
         <View><Text>Tags déroulants Ici</Text></View>
-        <Text>Tâches Ici</Text>
-      </View>
 
-      <View style={{backgroundColor: 'white', width: '95%', padding: 10, shadowColor: 'black'}}>
-        <View style={[styles.tacheTop, {flexDirection: 'row', gap: 30}]}>
-          <Text>Titre</Text>
-          <View style={[styles.iconeCarre, {backgroundColor: 'black'}]}></View>
+        <View style={darkMode? [styles.tacheBoxDark, styles.tacheBox] : styles.tacheBox}>
+          <View style={styles.tacheTop}>
+            <Text style={{fontSize: 35}}>Titre</Text>
+            <View style={[styles.iconeCarre, {backgroundColor: 'black'}]}></View>
+          </View>
+          <View style={{backgroundColor: '#c4c4c4', height: 1, width: 360, marginVertical: 10}}></View>
+          <Text style={{height: 80}}>Youyguyezeuihfnuhezfnyfhighhhhhhhhhhuiiiiiiiiiiiiiiiiiiiifnhrhrennuergyuegbvvnggneirfizgbuyrfhnzbghuzrbgnnyfhfnhrhrennuergyuegbvvnggneirfizgbeeeeeeeeeeeeeeeeeeeeeeeeijojhjsguybgbgyugygugnygfvgyhueem</Text>
+          <TouchableOpacity onPress={()=>setDispo(!dispo)}  >
+            <Text style={{ color: "#424242", fontSize: 15}}>Marquer comme fini</Text>
+          </TouchableOpacity>
         </View>
-        
+
       </View>
-
-
-
-
 
       <Modal visible = {formOuvert} animationType={"slide"}>
         <View style = {darkMode? [styles.addModale, styles.addModaleDark] : styles.addModale}>
@@ -80,6 +79,7 @@ export default function App() {
               placeholderTextColor={darkMode? '#b0b0b0' : '#575757'}
               onChangeText={(valeur) => setDescription(valeur)}
               value={desc}
+              minLength={5}
             />
             <View style={styles.colorsContainer}>
               {colors.colors.map((color) => (
@@ -100,7 +100,7 @@ export default function App() {
                 style={darkMode? [styles.btnValider, styles.btnValiderDark] : styles.btnValider}
                 onPress={() => {
                 if (title.trim() !== "") {
-                  submitArticle();
+                  //submitArticle();
                   setFormOuvert(false)
                 } else {
                   alert("Le champ du titre vide !");
@@ -167,6 +167,7 @@ const styles = StyleSheet.create({
   iconeCarre: {
     height: 35,
     width: 35,
+    borderRadius: 10,
   },
 
 
@@ -178,6 +179,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start',
     gap: 20,
     marginTop: 18,
+    width: '100%'
   },
 
   touchHigBtn: {
@@ -269,4 +271,29 @@ const styles = StyleSheet.create({
   },
 
   /* taches */
+
+  tacheBox: {
+    backgroundColor: 'white',
+    width: '95%',
+    padding: 15,
+    alignItems: 'center',
+    borderRadius: 10,
+    shadowColor: "#000",
+    shadowOpacity: 0.1,
+    shadowRadius: 5,
+    shadowOffset: {
+      height: 3,
+    },
+  },
+
+  tacheBoxDark: {
+    backgroundColor: '#282828',
+  },
+
+  tacheTop: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    gap: 240,
+    height: 40,
+  },
 });
