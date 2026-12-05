@@ -1,18 +1,35 @@
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
-import { StyleSheet, Text, View, Image, Button, Modal, TouchableOpacity, TouchableHighlight, TextInput, Pressable } from 'react-native';
+import { StyleSheet, Text, View, Image, Modal, TouchableOpacity, TouchableHighlight, TextInput, Pressable, FlatList } from 'react-native';
 import colors from './data/color.json'; //https://jsonlint.com/datasets/colors
 
-function Tache({titre, description, couleur, estFinie}){
-  const [finie, setFinie] = useState(estFinie)
+const taches = [
+  {titre: 'Yo', description: 'ici desc', couleurIcon: '#A200FF', estFinie: false},
+  {titre: 'Yo', description: 'ici desc', couleurIcon: '#A200FF', estFinie: false},
+  {titre: 'Yo', description: 'ici desc', couleurIcon: '#A200FF', estFinie: false},
+  {titre: 'Yo', description: 'ici desc', couleurIcon: '#A200FF', estFinie: false},
+  {titre: 'Yo', description: 'ici desc', couleurIcon: '#A200FF', estFinie: false},
+  {titre: 'Yo', description: 'ici desc', couleurIcon: '#A200FF', estFinie: false},
 
+]
+
+function Tache({titre, description, couleurIcon, estFinie}){
+  const [finie, setFinie] = useState(estFinie)
+  const [darkMode, setDarkMode] = useState(false)
+  
   return (
-  //{ backgroundColor { fini ? 'grey' : 'white'} 
-    <View style={styles.tache}> 
-      <Text style={styles.tacheTitre}>{titre}</Text> <View style={[styles.tachePastille, {backgroundColor: couleur}]}></View>
-      <Text style={styles.tacheDesc}>{desc}</Text>
+    <View style={darkMode? [styles.tacheBox, styles.tacheBoxDark] : styles.tacheBox}>
+      <View style={styles.tacheTop}>
+        <Text style={[[darkMode ? {color:'#ffffff'} : {color:'#000000'}], {fontSize: 35}]}>{titre}</Text>
+        <View style={[styles.iconeCarre, {backgroundColor: {couleurIcon}}]}></View>
+      </View>
+      <View style={{backgroundColor: '#8f8f8f', height: 1, width: 360, marginVertical: 10}}></View>
+      <Text style={[[darkMode ? {color:'#ffffff'} : {color:'#000000'}], {height: 80, justifyContent: 'flex-start'}]}>{description}</Text>
+      <TouchableOpacity onPress={()=>setFinie(!finie)}  >
+        <Text style={{ color: "#8f8f8f", fontSize: 15}}>[ Marquer comme {estFinie ? 'inachevé' : 'fini'} ]</Text>
+      </TouchableOpacity>
     </View>
-  )
+  )  
 }
 
 
@@ -25,7 +42,14 @@ export default function App() {
   const [pressedColor, setPressedColor] = useState('#0000FF')
   const [filter, setFilter] = useState('All')
 
-
+  const renderItem = ({item}) => (
+    <Tache
+      titre={item.titre}
+      description={item.description}
+      couleurIcon={item.couleurIcon}
+      estFinie={item.estFinie}
+    />
+  );
 
   return (
     <View style={darkMode ? [styles.container, styles.mainDark] : styles.container }>
@@ -62,17 +86,30 @@ export default function App() {
           </View>  
         </View>
 
-        <View style={darkMode? [styles.tacheBoxDark, styles.tacheBox] : styles.tacheBox}>
+        <View style={{bottom: 0}}>
+          <FlatList
+            data={taches}
+            renderItem={renderItem}
+            keyExtractor={item => item.id}
+            style={{gap: 10, maxHeight: 600}}
+            showsVerticalScrollIndicator={true}
+            showsHorizontalScrollIndicator={true}
+          />
+        </View>
+
+          {/*
+        <View style={darkMode? [styles.tacheBox, styles.tacheBoxDark] : styles.tacheBox}>
           <View style={styles.tacheTop}>
-            <Text style={{fontSize: 35}}>Titre</Text>
+            <Text style={[[darkMode ? {color:'#ffffff'} : {color:'#000000'}], {fontSize: 35}]}>Titre</Text>
             <View style={[styles.iconeCarre, {backgroundColor: 'black'}]}></View>
           </View>
-          <View style={{backgroundColor: '#c4c4c4', height: 1, width: 360, marginVertical: 10}}></View>
-          <Text style={{height: 80}}>Youyguyezeuihfnuhezfnyfhighhhhhhhhhhuiiiiiiiiiiiiiiiiiiiifnhrhrennuergyuegbvvnggneirfizgbuyrfhnzbghuzrbgnnyfhfnhrhrennuergyuegbvvnggneirfizgbeeeeeeeeeeeeeeeeeeeeeeeeijojhjsguybgbgyugygugnygfvgyhueem</Text>
+          <View style={{backgroundColor: '#8f8f8f', height: 1, width: 360, marginVertical: 10}}></View>
+          <Text style={[[darkMode ? {color:'#ffffff'} : {color:'#000000'}], {height: 80}]}>Youyguyezeuihfnuhezfnyfhighhhhhhhhhhuiiiiiiiiiiiiiiiiiiiifnhrhrennuergyuegbvvnggneirfizgbuyrfhnzbghuzrbgnnyfhfnhrhrennuergyuegbvvnggneirfizgbeeeeeeeeeeeeeeeeeeeeeeeeijojhjsguybgbgyugygugnygfvgyhueem</Text>
           <TouchableOpacity onPress={()=>setDispo(!dispo)}  >
-            <Text style={{ color: "#424242", fontSize: 15}}>Marquer comme fini</Text>
+            <Text style={{ color: "#8f8f8f", fontSize: 15}}>[ Marquer comme fini ]</Text>
           </TouchableOpacity>
         </View>
+        */}
 
       </View>
 
@@ -286,8 +323,14 @@ const styles = StyleSheet.create({
 
   /* taches */
 
+  tachesContainer:{
+    flexDirection: 'column',
+    gap: 10,
+  },
+
   tacheBox: {
     backgroundColor: 'white',
+    color: 'black',
     width: '95%',
     padding: 15,
     alignItems: 'center',
@@ -298,10 +341,12 @@ const styles = StyleSheet.create({
     shadowOffset: {
       height: 3,
     },
+    marginBottom:10,
   },
 
   tacheBoxDark: {
     backgroundColor: '#282828',
+    color: 'white',
   },
 
   tacheTop: {
@@ -310,4 +355,6 @@ const styles = StyleSheet.create({
     gap: 240,
     height: 40,
   },
+
+
 });
