@@ -47,7 +47,6 @@ export default function App() {
           <Text style={[darkMode ? {color:'white'} : {color:'black'}, {fontSize: 18}]}>Ajouter une tâche</Text>
         </TouchableHighlight>
 
-/*
         <View style={styles.colorsContainer}>
           {colors.colors.map((filtre) => (
             <View key={filtre.id} style={[styles.iconeCarre, {backgroundColor: filtre.hex}]}>
@@ -62,7 +61,6 @@ export default function App() {
               </Pressable>
           </View>  
         </View>
-*/
 
         <View style={darkMode? [styles.tacheBoxDark, styles.tacheBox] : styles.tacheBox}>
           <View style={styles.tacheTop}>
