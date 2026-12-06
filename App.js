@@ -8,6 +8,9 @@ import colors from './data/color.json'; //https://jsonlint.com/datasets/colors
 function Tache({id, titre, description, couleurIcon, estFinie, darkMode, appliquerFin}){
   const [finie, setFinie] = useState(estFinie)
 
+  if(id == 1)
+    console.log(finie, estFinie)
+
   return (
     <View style={[[darkMode ? [styles.tacheBox, styles.tacheBoxDark] : styles.tacheBox], [finie ? styles.taskDone : '']]}>
       <View style={styles.tacheTop}>
@@ -20,7 +23,9 @@ function Tache({id, titre, description, couleurIcon, estFinie, darkMode, appliqu
       </View>
       <TouchableOpacity onPress={()=> {
         setFinie(!finie)
-        appliquerFin(id, finie)}}  >
+        console.log(finie, id)
+        appliquerFin(id)
+        }}>
         <Text style={{ color: "#8f8f8f", fontSize: 15}}>[ Marquer comme {finie ? 'inachevé' : 'fini'} ]</Text>
       </TouchableOpacity>
     </View>
@@ -31,7 +36,7 @@ function Tache({id, titre, description, couleurIcon, estFinie, darkMode, appliqu
 
 export default function App() {
 
-  const placeholdTask = [
+  const placeholdTask = [ // penser a changer le idTask State à 0 !!!!!!!!
     {id: 1, titre: 'Lire', description: 'Rendre les livres suivant à tes potes avant noël : mythologies grecques, misvil', couleurIcon: '#00FF00', estFinie: false},
     {id: 2, titre: 'Regarder Film', description: 'Re-regarder le film WALL-E', couleurIcon: '#A200FF', estFinie: false},
     {id: 3, titre: 'Finir projet application', description: 'finally!!!!', couleurIcon: '#FF00FF', estFinie: true},
@@ -53,29 +58,22 @@ export default function App() {
   const [pressedColor, setPressedColor] = useState('#0000FF')
 
   function filtrer(nomFiltre){
-    console.log('yo', nomFiltre)
+      console.log('filtre', taches)
     if(nomFiltre == 'All'){
       setFilteredData(taches)
     } else if(nomFiltre == 'Current'){
-      const matchs = taches.filter((tache) => tache.estFinie === false);
-      setFilteredData(matchs)
-    } else {
-      const matchs = taches.filter((tache) => tache.couleurIcon === nomFiltre);
-      setFilteredData(matchs)
-    }
-  }
+      setFilteredData(taches.filter((tache) => tache.estFinie === false))
+      } else {
+      setFilteredData(taches.filter((tache) => tache.couleurIcon === nomFiltre))      
+      }
+  } 
 
-  function appliquerFin(id, finie){
-    setTaches(prevState =>
-      prevState.map(tache => {
-        console.log('BOOOO', tache, tache.id, id)
-        if(tache.id === id){
-          return {
-            ...tache,
-            estFinie: finie,
-          }
-        }
-  }),
+  function appliquerFin(id){
+    if(id == 1) {
+    console.log('change', taches)
+    }
+    setTaches(prev =>
+      prev.map(tache => tache.id === id ? { ...tache, estFinie: !tache.estFinie} : tache)
     )
   }
 
