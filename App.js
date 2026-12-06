@@ -6,8 +6,12 @@ import colors from './data/color.json'; //https://jsonlint.com/datasets/colors
 function Tache({titre, description, couleurIcon, estFinie, darkMode}){
   const [finie, setFinie] = useState(estFinie)
   
+  useEffect(() => {
+    // faire en sorte que le state de 'taches' se reactualise pour qu'ik enregistre que le state 'finie' a changé
+  }, [finie]);
+
   return (
-    <View style={[[darkMode ? [styles.tacheBox, styles.tacheBoxDark] : styles.tacheBox], [estFinie ? styles.taskDone : '']]}>
+    <View style={[[darkMode ? [styles.tacheBox, styles.tacheBoxDark] : styles.tacheBox], [finie ? styles.taskDone : '']]}>
       <View style={styles.tacheTop}>
         <View style={[styles.iconeCarre, {backgroundColor: couleurIcon}]}></View>
         <Text style={[[darkMode ? {color:'#ffffff'} : {color:'#000000'}], {fontSize: 25}]}>{titre}</Text>
@@ -45,7 +49,25 @@ export default function App() {
   const [title, setTitle] = useState('')
   const [desc, setDescription] = useState('')
   const [pressedColor, setPressedColor] = useState('#0000FF')
+
   const [filter, setFilter] = useState('All')
+  const [filteredData, setFilteredData] = useState(taches)
+
+  function filtrer(nomFiltre){
+    console.log('yo', nomFiltre)
+    if(nomFiltre == 'All'){
+      const matchs = taches.filter((tache) => tache.estFinie === false || tache.estFinie === true);
+      setFilteredData(matchs)
+    } else if(nomFiltre == 'Current'){
+      const matchs = taches.filter((tache) => tache.estFinie === false);
+      setFilteredData(matchs)
+    } else {
+      const matchs = taches.filter((tache) => tache.couleurIcon === nomFiltre);
+      setFilteredData(matchs)
+    }
+  }
+
+
 
   const renderItem =
   ({ item }) => (
@@ -56,7 +78,7 @@ export default function App() {
       estFinie={item.estFinie}
       darkMode={darkMode}
     />
-    )
+  )
 
   return (
     <View style={darkMode ? [styles.container, styles.mainDark] : styles.container }>
@@ -83,21 +105,32 @@ export default function App() {
         <View style={styles.colorsContainer}>
           {colors.colors.map((filtre) => (
             <View key={filtre.id} style={[styles.iconeCarre, {backgroundColor: filtre.hex}]}>
-              <Pressable onPress={() => setFilter(filtre.name)}>
-                <Text style={[[darkMode ? {color:'#000000'} : {color:'#ffffff'}], {fontSize: 39, fontWeight: 'bold', left: 4}]}>{filter == filtre.name ? '⛌' : ' '}</Text>
+              <Pressable onPress={() => {
+                setFilter(filtre.hex)
+                filtrer(filtre.hex)}}>
+                <Text style={[[darkMode ? {color:'#000000'} : {color:'#ffffff'}], {fontSize: 39, fontWeight: 'bold', left: 4}]}>{filter == filtre.hex ? '⛌' : ' '}</Text>
               </Pressable>
             </View>
             ))}
           <View style={[styles.iconeCarre, {backgroundColor: 'grey'}]}>
-              <Pressable onPress={() => setFilter('All')}>
+              <Pressable onPress={() => {
+                setFilter('All')
+                filtrer('All')}}>
                 <Text style={[[darkMode ? {color:'#000000'} : {color:'#ffffff'}], {fontSize: 39, fontWeight: 'bold', left: 4}]}>{filter == 'All' ? '⛌' : ' '}</Text>
               </Pressable>
           </View>  
+          <View style={[styles.iconeCarre, [darkMode ? {backgroundColor:'#ffffff'} : {backgroundColor:'#000000'}]]}>
+              <Pressable onPress={() => {
+                  setFilter('Current')
+                  filtrer('Current')}}>
+                <Text style={[[darkMode ? {color:'#000000'} : {color:'#ffffff'}], {fontSize: 39, fontWeight: 'bold', left: 4}]}>{filter == 'Current' ? '⛌' : ' '}</Text>
+              </Pressable>
+          </View>
         </View>
 
         <View style={{bottom: 0}}>
           <FlatList
-            data={taches}
+            data={filteredData}
             extraData={darkMode}
             renderItem={renderItem}
             keyExtractor={item => item.id}
@@ -358,5 +391,8 @@ const styles = StyleSheet.create({
     width: '100%',
   },
 
+  taskDone: {
+    opacity: .4,
+  }
 
 });
