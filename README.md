@@ -11,4 +11,4 @@ API :
 les commandes pour installer et lancer le projet ;
 3 à 5 captures d'écran ;
 
-IA : Claude > diagnostiques d'erreurs dans mon code que je lui donnais
+IA : Claude > diagnostiques d'erreurs dans mon code que je lui donnais + recommendation de composants à utiliser (que j'allais ensuite rechercher en ligne)
