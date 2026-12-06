@@ -8,9 +8,6 @@ import colors from './data/color.json'; //https://jsonlint.com/datasets/colors
 function Tache({id, titre, description, couleurIcon, estFinie, darkMode, appliquerFin}){
   const [finie, setFinie] = useState(estFinie)
 
-  if(id == 1)
-    console.log(finie, estFinie)
-
   return (
     <View style={[[darkMode ? [styles.tacheBox, styles.tacheBoxDark] : styles.tacheBox], [finie ? styles.taskDone : '']]}>
       <View style={styles.tacheTop}>
@@ -23,7 +20,6 @@ function Tache({id, titre, description, couleurIcon, estFinie, darkMode, appliqu
       </View>
       <TouchableOpacity onPress={()=> {
         setFinie(!finie)
-        console.log(finie, id)
         appliquerFin(id)
         }}>
         <Text style={{ color: "#8f8f8f", fontSize: 15}}>[ Marquer comme {finie ? 'inachevé' : 'fini'} ]</Text>
@@ -39,7 +35,7 @@ export default function App() {
   const placeholdTask = [ // penser a changer le idTask State à 0 !!!!!!!!
     {id: 1, titre: 'Lire', description: 'Rendre les livres suivant à tes potes avant noël : mythologies grecques, misvil', couleurIcon: '#00FF00', estFinie: false},
     {id: 2, titre: 'Regarder Film', description: 'Re-regarder le film WALL-E', couleurIcon: '#A200FF', estFinie: false},
-    {id: 3, titre: 'Finir projet application', description: 'finally!!!!', couleurIcon: '#FF00FF', estFinie: true},
+    {id: 3, titre: 'Finir projet application aaa', description: 'finally!!!!', couleurIcon: '#FF00FF', estFinie: true},
     {id: 4, titre: 'Faire mes courses', description: '', couleurIcon: '#FF0000', estFinie: false},
     {id: 5, titre: 'Manga', description: 'Acheter nouveaux mangas', couleurIcon: '#00FF00', estFinie: true},
     {id: 6, titre: 'Ranger tiroirs', description: 'salle de bain, cuisine, chambre', couleurIcon: '#0000FF', estFinie: false},
@@ -52,13 +48,13 @@ export default function App() {
   const [idTask, setIdTask] = useState(6)
   const [title, setTitle] = useState('')
   const [desc, setDescription] = useState('')
+  const [btnDesactive, setBtnDesactive] = useState(false)
 
   const [darkMode, setDarkMode] = useState(false)
   const [formOuvert, setFormOuvert] = useState(false)
   const [pressedColor, setPressedColor] = useState('#0000FF')
 
   function filtrer(nomFiltre){
-      console.log('filtre', taches)
     if(nomFiltre == 'All'){
       setFilteredData(taches)
     } else if(nomFiltre == 'Current'){
@@ -69,14 +65,10 @@ export default function App() {
   } 
 
   function appliquerFin(id){
-    if(id == 1) {
-    console.log('change', taches)
-    }
     setTaches(prev =>
       prev.map(tache => tache.id === id ? { ...tache, estFinie: !tache.estFinie} : tache)
     )
   }
-
 
   const renderItem =
   ({ item }) => (
@@ -90,6 +82,20 @@ export default function App() {
       appliquerFin={appliquerFin}
     />
   )
+
+  useEffect(() => {
+    if (title.length > 28) {
+    setBtnDesactive(true)
+    } else {
+    setBtnDesactive(false)
+    }
+  }, [title])
+
+
+  useEffect(() => {
+    alert("Nouvelle tâche ajoutée !")
+  }, [idTask])
+  
 
   return (
     <View style={darkMode ? [styles.container, styles.mainDark] : styles.container }>
@@ -187,7 +193,8 @@ export default function App() {
                 <Text>Annuler</Text>
               </TouchableOpacity>
               <TouchableOpacity
-                style={darkMode? [styles.btnValider, styles.btnValiderDark] : styles.btnValider}
+                style={[[darkMode ? [styles.btnValider, styles.btnValiderDark] : styles.btnValider], [btnDesactive ? styles.btnDesac : '']]}
+                disabled={btnDesactive}
                 onPress={() => {
                 if (title.trim() !== "") {
                   const newId = idTask + 1
@@ -363,6 +370,10 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingHorizontal: 50,
     borderRadius: 10,
+  },
+
+  btnDesac: {
+    opacity: 0.5,
   },
 
   /* taches */
