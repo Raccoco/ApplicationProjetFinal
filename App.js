@@ -3,12 +3,10 @@ import { useState, useEffect } from 'react';
 import { StyleSheet, Text, View, Image, Modal, TouchableOpacity, TouchableHighlight, TextInput, Pressable, FlatList, useCallback } from 'react-native';
 import colors from './data/color.json'; //https://jsonlint.com/datasets/colors
 
-function Tache({titre, description, couleurIcon, estFinie, darkMode}){
+
+
+function Tache({id, titre, description, couleurIcon, estFinie, darkMode, appliquerFin}){
   const [finie, setFinie] = useState(estFinie)
-  
-  useEffect(() => {
-    // faire en sorte que le state de 'taches' se reactualise pour qu'ik enregistre que le state 'finie' a changé
-  }, [finie]);
 
   return (
     <View style={[[darkMode ? [styles.tacheBox, styles.tacheBoxDark] : styles.tacheBox], [finie ? styles.taskDone : '']]}>
@@ -20,7 +18,9 @@ function Tache({titre, description, couleurIcon, estFinie, darkMode}){
       <View style={{width: '100%', justifyContent: 'flex-start'}}>
         <Text style={[[darkMode ? {color:'#ffffff'} : {color:'#000000'}], {height: 80, left: 0}]}>{description}</Text>
       </View>
-      <TouchableOpacity onPress={()=>setFinie(!finie)}  >
+      <TouchableOpacity onPress={()=> {
+        setFinie(!finie)
+        appliquerFin(id, finie)}}  >
         <Text style={{ color: "#8f8f8f", fontSize: 15}}>[ Marquer comme {finie ? 'inachevé' : 'fini'} ]</Text>
       </TouchableOpacity>
     </View>
@@ -40,24 +40,22 @@ export default function App() {
     {id: 6, titre: 'Ranger tiroirs', description: 'salle de bain, cuisine, chambre', couleurIcon: '#0000FF', estFinie: false},
   ]
 
-  const [idTask, setIdTask] = useState(6)
-
   const [taches, setTaches] = useState(placeholdTask)
+  const [filter, setFilter] = useState('All')
+  const [filteredData, setFilteredData] = useState(taches)
+
+  const [idTask, setIdTask] = useState(6)
+  const [title, setTitle] = useState('')
+  const [desc, setDescription] = useState('')
 
   const [darkMode, setDarkMode] = useState(false)
   const [formOuvert, setFormOuvert] = useState(false)
-  const [title, setTitle] = useState('')
-  const [desc, setDescription] = useState('')
   const [pressedColor, setPressedColor] = useState('#0000FF')
-
-  const [filter, setFilter] = useState('All')
-  const [filteredData, setFilteredData] = useState(taches)
 
   function filtrer(nomFiltre){
     console.log('yo', nomFiltre)
     if(nomFiltre == 'All'){
-      const matchs = taches.filter((tache) => tache.estFinie === false || tache.estFinie === true);
-      setFilteredData(matchs)
+      setFilteredData(taches)
     } else if(nomFiltre == 'Current'){
       const matchs = taches.filter((tache) => tache.estFinie === false);
       setFilteredData(matchs)
@@ -67,16 +65,31 @@ export default function App() {
     }
   }
 
+  function appliquerFin(id, finie){
+    setTaches(prevState =>
+      prevState.map(tache => {
+        console.log('BOOOO', tache, tache.id, id)
+        if(tache.id === id){
+          return {
+            ...tache,
+            estFinie: finie,
+          }
+        }
+  }),
+    )
+  }
 
 
   const renderItem =
   ({ item }) => (
     <Tache
+      id={item.id}
       titre={item.titre}
       description={item.description}
       couleurIcon={item.couleurIcon}
       estFinie={item.estFinie}
       darkMode={darkMode}
+      appliquerFin={appliquerFin}
     />
   )
 
