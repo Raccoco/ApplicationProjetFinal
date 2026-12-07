@@ -22,7 +22,7 @@ function Tache({id, titre, description, couleurIcon, estFinie, darkMode, appliqu
         setFinie(!finie)
         appliquerFin(id)
         }}>
-        <Text style={{ color: "#8f8f8f", fontSize: 15}}>[ Marquer comme {finie ? 'inachevé' : 'fini'} ]</Text>
+        <Text style={{ color: "#8f8f8f", fontSize: 15}}>[ Marquer comme {finie ? 'inachevée' : 'finie'} ]</Text>
       </TouchableOpacity>
     </View>
 
@@ -32,7 +32,7 @@ function Tache({id, titre, description, couleurIcon, estFinie, darkMode, appliqu
 
 export default function App() {
 
-  const placeholdTask = [ // penser a changer le idTask State à 0 !!!!!!!!
+  const placeholdTask = [ // penser a changer le idTask State à 0 !!!!!!!! & placeholder settaches
     {id: 1, titre: 'Lire', description: 'Rendre les livres suivant à tes potes avant noël : mythologies grecques, misvil', couleurIcon: '#00FF00', estFinie: false},
     {id: 2, titre: 'Regarder Film', description: 'Re-regarder le film WALL-E', couleurIcon: '#A200FF', estFinie: false},
     {id: 3, titre: 'Finir projet application aaa', description: 'finally!!!!', couleurIcon: '#FF00FF', estFinie: true},
@@ -52,6 +52,7 @@ export default function App() {
 
   const [darkMode, setDarkMode] = useState(false)
   const [formOuvert, setFormOuvert] = useState(false)
+  const [paramOuvert, setParamOuvert] = useState(false)
   const [pressedColor, setPressedColor] = useState('#0000FF')
 
   function filtrer(nomFiltre){
@@ -93,8 +94,14 @@ export default function App() {
 
 
   useEffect(() => {
-    alert("Nouvelle tâche ajoutée !")
+    //alert("Nouvelle tâche ajoutée !")
   }, [idTask])
+
+  function EmptyList(){
+    return(
+      <Text>Pas encore de tâche ajoutée !</Text>
+    )
+  }
   
 
   return (
@@ -108,7 +115,13 @@ export default function App() {
           />
         </TouchableOpacity>
         <Text style={darkMode ? [styles.titreApp, styles.titreAppDark] : styles.titreApp}>RemindHer</Text>
-        <View style={styles.iconeCarre}/>
+        <TouchableOpacity onPress={() => {
+          setParamOuvert(true)
+          }} >
+          <Image style={styles.iconeCarre}
+            source={require('./assets/favicon.png')}
+          />
+        </TouchableOpacity>
       </View>
       
       <View style={styles.body}>
@@ -146,6 +159,7 @@ export default function App() {
         </View>
 
         <View style={{bottom: 0}}>
+          { idTask == 0 ? EmptyList() : '' }
           <FlatList
             data={filteredData}
             extraData={darkMode}
@@ -189,7 +203,7 @@ export default function App() {
           </View>
           <View style={styles.buttonContainer}>
               <TouchableOpacity 
-              style={darkMode? [styles.btnAnnuler, styles.btnAnnulerDark] : styles.btnAnnuler} onPress={()=>setFormOuvert(false)}>
+              style={styles.btnAnnuler} onPress={()=>setFormOuvert(false)}>
                 <Text>Annuler</Text>
               </TouchableOpacity>
               <TouchableOpacity
@@ -211,6 +225,35 @@ export default function App() {
                   <Text>Ajouter</Text>
                 </TouchableOpacity>
             </View>
+        </View>
+      </Modal>
+
+      <Modal visible = {paramOuvert} animationType={"slide"}>
+        <View style = {[[darkMode? [styles.addModale, styles.addModaleDark] : styles.addModale], {paddingTop: 0}]}>
+          <View style={{flexDirection: 'row', alignItems: 'center', gap: 20, marginBottom: 20}}>
+            <Text style = {[[darkMode ? {color:'#f0f0f0'} : {color:'#101010'}], {fontSize: 22, fontWeight:'bold'}]}>Paramètres</Text>
+            <TouchableOpacity 
+            style={styles.btnSortir}
+            onPress={()=>setParamOuvert(false)}>
+              <Text>⛌</Text>
+            </TouchableOpacity>
+            </View>
+          <View style={{width: '70%'}}>
+            <Text style = {[[darkMode ? {color:'#f0f0f0'} : {color:'#101010'}], {fontSize: 18, marginBottom: 10}]}>Mode : {darkMode ? 'Sombre' : 'Clair'}</Text>
+            <Text style = {[[darkMode ? {color:'#f0f0f0'} : {color:'#101010'}], {fontSize: 18, marginBottom: 10}]}>Nombre de tâches : </Text>
+            <View style={styles.colorsList}>
+              {colors.colors.map((color) => (
+                <View style={{flexDirection: 'row', alignItems: 'center', gap: 8}}>
+                  <View key={color.id} style={[styles.colorIcone, {backgroundColor: color.hex, maxWidth: 35}]}></View>
+                  <Text style={[[darkMode ? {color:'#f0f0f0'} : {color:'#101010'}], {fontSize: 18}]}>
+                    {taches.filter((tache) => tache.couleurIcon === color.hex).length}
+                  </Text>
+                </View>
+              ))}
+              <Text style={[[darkMode ? {color:'#f0f0f0'} : {color:'#101010'}], {fontSize: 18}]}>Finies : {taches.filter((tache) => tache.estFinie === true).length}</Text>
+              <Text style={[[darkMode ? {color:'#f0f0f0'} : {color:'#101010'}], {fontSize: 18}]}>Total : {taches.length}</Text>
+            </View>
+          </View>
         </View>
       </Modal>
 
@@ -303,7 +346,7 @@ const styles = StyleSheet.create({
   },
 
 
-  /* la modale */
+  /* modales */
 
   addModale: {
     flex : 1,
@@ -321,6 +364,12 @@ const styles = StyleSheet.create({
   colorsContainer: {
     flexDirection: 'row',
     gap: 5,
+  },
+
+  colorsList: {
+    flexDirection: 'column',
+    gap: 7,
+    height: 300,
   },
 
   inputContainer: {
@@ -361,6 +410,13 @@ const styles = StyleSheet.create({
     height: 40,
     paddingVertical: 10,
     paddingHorizontal: 50,
+    borderRadius: 10,
+  },
+
+  btnSortir: {
+    backgroundColor: '#cb4a4a',
+    height: 30,
+    padding: 8,
     borderRadius: 10,
   },
 
