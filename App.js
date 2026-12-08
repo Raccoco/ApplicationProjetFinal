@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { StyleSheet, Text, View, Image, TouchableOpacity, TouchableHighlight, Pressable, FlatList } from 'react-native';
 import Modales from "./components/Modales";
 import RenderTache from "./components/Tache";
-import colors from './data/color.json'; //https://jsonlint.com/datasets/colors
+import colors from './data/color.json';
 
 
 
@@ -18,11 +18,11 @@ export default function App() {
     {id: 6, titre: 'Ranger tiroirs', description: 'salle de bain, cuisine, chambre', couleurIcon: '#0000FF', estFinie: false},
   ]
 
-  const [taches, setTaches] = useState(placeholdTask)
+  const [taches, setTaches] = useState(placeholdTask) // * placehodler > []
   const [filter, setFilter] = useState('All')
   const [filteredData, setFilteredData] = useState(taches)
 
-  const [idTask, setIdTask] = useState(6)
+  const [idTask, setIdTask] = useState(6) // * placehodler > 0
   const [formOuvert, setFormOuvert] = useState(false)
   const [paramOuvert, setParamOuvert] = useState(false)
 
