@@ -45,7 +45,7 @@ export default function App() {
           setDarkMode(!darkMode)
           }} >
           <Image style={styles.iconeCarre}
-            source={require('./assets/favicon.png')}
+            source={darkMode ? require('./assets/sun.png') : require('./assets/moon.png')}
           />
         </TouchableOpacity>
         <Text style={darkMode ? [styles.titreApp, styles.titreAppDark] : styles.titreApp}>RemindHer</Text>
@@ -53,7 +53,7 @@ export default function App() {
           setParamOuvert(true)
           }} >
           <Image style={styles.iconeCarre}
-            source={require('./assets/favicon.png')}
+            source={darkMode ? require('./assets/wheel_black.png') : require('./assets/wheel_white.png')}
           />
         </TouchableOpacity>
       </View>
