@@ -95,13 +95,13 @@ return (
               </TouchableOpacity>
             </View>
             <View style={{width: '70%'}}>
-              <Temperature/>
-              <Text style = {[[darkMode ? {color:'#f0f0f0'} : {color:'#101010'}], {fontSize: 18, marginBottom: 10}]}>Mode : {darkMode ? 'Sombre' : 'Clair'}</Text>
+              <Temperature darkMode={darkMode}/>
+              <Text style = {[[darkMode ? {color:'#f0f0f0'} : {color:'#101010'}], {fontSize: 18, marginTop: 10, marginBottom: 10}]}>Mode : {darkMode ? 'Sombre' : 'Clair'}</Text>
               <Text style = {[[darkMode ? {color:'#f0f0f0'} : {color:'#101010'}], {fontSize: 18, marginBottom: 10}]}>Nombre de tâches : </Text>
               <View style={styles.colorsList}>
                 {colors.colors.map((color) => (
-                  <View style={{flexDirection: 'row', alignItems: 'center', gap: 8}}>
-                    <View key={color.id} style={[styles.colorIcone, {backgroundColor: color.hex, maxWidth: 35}]}></View>
+                  <View key={color.id} style={{flexDirection: 'row', alignItems: 'center', gap: 8}}>
+                    <View  style={[styles.colorIcone, {backgroundColor: color.hex, maxWidth: 35}]}></View>
                     <Text style={[[darkMode ? {color:'#f0f0f0'} : {color:'#101010'}], {fontSize: 18}]}>
                       {taches.filter((tache) => tache.couleurIcon === color.hex).length}
                     </Text>
