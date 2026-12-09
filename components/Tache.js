@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { StyleSheet, Text, View, TouchableOpacity, FlatList } from 'react-native';
-import colors from './../data/color.json'; //https://jsonlint.com/datasets/colors
 
 function Tache({id, titre, description, couleurIcon, estFinie, darkMode, appliquerFin}){
   const [finie, setFinie] = useState(estFinie)

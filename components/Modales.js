@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { StyleSheet, Text, View, Modal, TouchableOpacity, Pressable, TextInput } from 'react-native';
-import colors from './../data/color.json'; //https://jsonlint.com/datasets/colors
+import colors from './../data/color.json';
 import Temperature from "./Temperature";
 
 
