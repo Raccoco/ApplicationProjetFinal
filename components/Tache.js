@@ -49,7 +49,7 @@ const RenderTache = ({darkMode, idTask, filteredData, setTaches}) => {
 
     function EmptyList(){
         return(
-        <Text>Pas encore de tâche ajoutée !</Text>
+        <Text style={darkMode ? {color:'#ffffff'} : {color:'#000000'}}>Pas encore de tâche ajoutée !</Text>
         )
     }
 

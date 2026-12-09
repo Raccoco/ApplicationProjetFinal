@@ -9,20 +9,20 @@ import colors from './data/color.json';
 
 export default function App() {
 
-  const placeholdTask = [ // penser a changer le idTask State à 0 !!!!!!!! & placeholder settaches
+  /*const placeholdTask = [ // penser a changer le idTask State à 0 !!!!!!!! & placeholder settaches
     {id: 1, titre: 'Lire', description: 'Rendre les livres suivant à tes potes avant noël : mythologies grecques, misvil', couleurIcon: '#00FF00', estFinie: false},
     {id: 2, titre: 'Regarder Film', description: 'Re-regarder le film WALL-E', couleurIcon: '#A200FF', estFinie: false},
     {id: 3, titre: 'Finir projet application aaa', description: 'finally!!!!', couleurIcon: '#FF00FF', estFinie: true},
     {id: 4, titre: 'Faire mes courses', description: '', couleurIcon: '#FF0000', estFinie: false},
     {id: 5, titre: 'Manga', description: 'Acheter nouveaux mangas', couleurIcon: '#00FF00', estFinie: true},
     {id: 6, titre: 'Ranger tiroirs', description: 'salle de bain, cuisine, chambre', couleurIcon: '#0000FF', estFinie: false},
-  ]
+  ]*/
 
-  const [taches, setTaches] = useState(placeholdTask) // * placehodler > []
+  const [taches, setTaches] = useState([]) // * placehodler > []
   const [filter, setFilter] = useState('All')
   const [filteredData, setFilteredData] = useState(taches)
 
-  const [idTask, setIdTask] = useState(6) // * placehodler > 0
+  const [idTask, setIdTask] = useState(0) // * placehodler > 0
   const [formOuvert, setFormOuvert] = useState(false)
   const [paramOuvert, setParamOuvert] = useState(false)
 
