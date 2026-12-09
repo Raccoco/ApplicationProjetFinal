@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { StyleSheet, Text, View, Modal, TouchableOpacity, Pressable, TextInput } from 'react-native';
 import colors from './../data/color.json'; //https://jsonlint.com/datasets/colors
+import Temperature from "./Temperature";
+
 
 const Modales = ({darkMode, taches, setTaches, formOuvert, setFormOuvert, paramOuvert, setParamOuvert, idTask, setIdTask}) => { 
 
@@ -24,9 +26,9 @@ const Modales = ({darkMode, taches, setTaches, formOuvert, setFormOuvert, paramO
 
 return (
     <View>
-        <Modal visible = {formOuvert} animationType={"slide"}>
-            <View style = {darkMode? [styles.addModale, styles.addModaleDark] : styles.addModale}>
-            <Text style = {[[darkMode ? {color:'#f0f0f0'} : {color:'#101010'}], {fontSize: 22, fontWeight:'bold', marginBottom: 20}]}>Nouvelle tâche</Text>
+      <Modal visible = {formOuvert} animationType={"slide"}>
+        <View style = {darkMode? [styles.addModale, styles.addModaleDark] : styles.addModale}>
+          <Text style = {[[darkMode ? {color:'#f0f0f0'} : {color:'#101010'}], {fontSize: 22, fontWeight:'bold', marginBottom: 20}]}>Nouvelle tâche</Text>
             <View style={styles.inputContainer}>
                 <TextInput
                 style={darkMode? [styles.saisie, styles.saisieDark] : styles.saisie}
@@ -83,32 +85,33 @@ return (
         </Modal>
 
         <Modal visible = {paramOuvert} animationType={"slide"}>
-            <View style = {[[darkMode? [styles.addModale, styles.addModaleDark] : styles.addModale], {paddingTop: 0}]}>
+          <View style = {[[darkMode? [styles.addModale, styles.addModaleDark] : styles.addModale], {paddingTop: 0}]}>
             <View style={{flexDirection: 'row', alignItems: 'center', gap: 20, marginBottom: 20}}>
-                <Text style = {[[darkMode ? {color:'#f0f0f0'} : {color:'#101010'}], {fontSize: 22, fontWeight:'bold'}]}>Paramètres</Text>
-                <TouchableOpacity 
+              <Text style = {[[darkMode ? {color:'#f0f0f0'} : {color:'#101010'}], {fontSize: 22, fontWeight:'bold'}]}>Paramètres</Text>
+              <TouchableOpacity 
                 style={styles.btnSortir}
                 onPress={()=>setParamOuvert(false)}>
-                <Text>⛌</Text>
-                </TouchableOpacity>
-                </View>
+              <Text>⛌</Text>
+              </TouchableOpacity>
+            </View>
             <View style={{width: '70%'}}>
-                <Text style = {[[darkMode ? {color:'#f0f0f0'} : {color:'#101010'}], {fontSize: 18, marginBottom: 10}]}>Mode : {darkMode ? 'Sombre' : 'Clair'}</Text>
-                <Text style = {[[darkMode ? {color:'#f0f0f0'} : {color:'#101010'}], {fontSize: 18, marginBottom: 10}]}>Nombre de tâches : </Text>
-                <View style={styles.colorsList}>
+              <Temperature/>
+              <Text style = {[[darkMode ? {color:'#f0f0f0'} : {color:'#101010'}], {fontSize: 18, marginBottom: 10}]}>Mode : {darkMode ? 'Sombre' : 'Clair'}</Text>
+              <Text style = {[[darkMode ? {color:'#f0f0f0'} : {color:'#101010'}], {fontSize: 18, marginBottom: 10}]}>Nombre de tâches : </Text>
+              <View style={styles.colorsList}>
                 {colors.colors.map((color) => (
-                    <View style={{flexDirection: 'row', alignItems: 'center', gap: 8}}>
-                        <View key={color.id} style={[styles.colorIcone, {backgroundColor: color.hex, maxWidth: 35}]}></View>
-                        <Text style={[[darkMode ? {color:'#f0f0f0'} : {color:'#101010'}], {fontSize: 18}]}>
-                            {taches.filter((tache) => tache.couleurIcon === color.hex).length}
-                        </Text>
-                    </View>
+                  <View style={{flexDirection: 'row', alignItems: 'center', gap: 8}}>
+                    <View key={color.id} style={[styles.colorIcone, {backgroundColor: color.hex, maxWidth: 35}]}></View>
+                    <Text style={[[darkMode ? {color:'#f0f0f0'} : {color:'#101010'}], {fontSize: 18}]}>
+                      {taches.filter((tache) => tache.couleurIcon === color.hex).length}
+                    </Text>
+                  </View>
                 ))}
                 <Text style={[[darkMode ? {color:'#f0f0f0'} : {color:'#101010'}], {fontSize: 18}]}>Finies : {taches.filter((tache) => tache.estFinie === true).length}</Text>
                 <Text style={[[darkMode ? {color:'#f0f0f0'} : {color:'#101010'}], {fontSize: 18}]}>Total : {taches.length}</Text>
-                </View>
+              </View>
             </View>
-            </View>
+          </View>
         </Modal>
     </View>
 )}
