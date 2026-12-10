@@ -1,4 +1,4 @@
-# RelindHer - Projet Final - Application en React Native
+# RemindHer - Projet Final - Application en React Native
 
 RemindHer App :
     RemindHer est une application créée avec l'optique de m'en servir si je venais à réellement la mettre en place.
