@@ -22,7 +22,7 @@ export default function App() {
   const [filter, setFilter] = useState('All')
   const [filteredData, setFilteredData] = useState(taches)
 
-  const [idTask, setIdTask] = useState(0) // * placehodler > 0
+  const [idTask, setIdTask] = useState(0) // * 6 > 0
   const [formOuvert, setFormOuvert] = useState(false)
   const [paramOuvert, setParamOuvert] = useState(false)
 
