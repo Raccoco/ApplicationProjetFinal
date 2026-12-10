@@ -21,7 +21,9 @@ const Modales = ({darkMode, taches, setTaches, formOuvert, setFormOuvert, paramO
   }, [title])
 
   useEffect(() => {
+    if(idTask !=0){
     alert("Nouvelle tâche ajoutée !")
+    }
   }, [idTask])
 
 return (
